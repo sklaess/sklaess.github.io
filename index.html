@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sean Klaess Baseball Analytics</title>
+<meta name="description" content="Baseball analytics projects by Sean Klaess: Statcast research on Coors Field pitching and MLB bat tracking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal portfolio for baseball front offices: confident, clean, specific
+   IDEA   a ballpark at night: field-green ground, chalk lines, one red stitch accent
+   PICTURE a side view of contact: the bat's path, the ball leaving inside the 8-32 degree sweet-spot window
+   COLOUR field green ground, chalk white ink, stitch red accent; white paper sections below
+   TYPE   Barlow Condensed (jersey lettering) + Source Sans 3
+   LAYOUT laptop: name and intro top, launch-window drawing full width beneath; phone: stacked */
+:root{color-scheme:light dark;--field:#14492f;--field2:#0f3a25;--chalk:#f4f6f1;--red:#d7263d;--bg:light-dark(#ffffff,#0c1510);--ink:light-dark(#111814,#e8eee9);--soft:light-dark(#4d5a52,#a9b8ae);--line:light-dark(#dfe5e0,#24342b);--card:light-dark(#ffffff,#121e17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(180deg,var(--field2),var(--field) 60%);color:var(--chalk);padding-bottom:0}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;margin-bottom:clamp(28px,5vw,56px)}
+.mark{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;text-decoration:none}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;opacity:.85;padding:10px 0;display:inline-block}
+.nav ul a:hover,.nav ul a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.intro h1{font-size:clamp(46px,7vw,80px)}
+.lede{font-size:clamp(18px,2vw,21px);max-width:34em;margin:16px 0 0;color:#dfe8e1}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:16px;color:#dfe8e1}
+.facts li{padding-left:18px;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid var(--chalk)}
+.btn.solid{background:var(--chalk);color:var(--field2)}
+.btn:hover,.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.launch{position:relative;height:clamp(220px,26vw,300px);margin-top:clamp(24px,4vw,40px)}
+.launch svg{position:absolute;inset:0;width:100%;height:100%}
+.launch svg text{font-family:"Source Sans 3",sans-serif;fill:var(--chalk);font-size:14px;paint-order:stroke;stroke:var(--field);stroke-width:4px}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="mark" href="#top" id="top">Sean Klaess</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="intro">
+      <div>
+        <h1>Baseball analytics from the batter's box</h1>
+        <p class="lede">I'm a college baseball player and finance student building public research with MLB Statcast data, aiming for a career in a baseball operations department.</p>
+        <div class="cta">
+          <a class="btn solid" href="#projects">See the projects</a>
+          <a class="btn" href="https://www.linkedin.com/in/sean-klaess-49323a360/">LinkedIn</a>
+        </div>
+      </div>
+      <ul class="facts">
+        <li>NCAA Division III baseball player, Pacific University (Oregon)</li>
+        <li>Business, finance concentration; Sports Leadership and Management minor; 3.8 GPA</li>
+        <li>Two-time high school state champion</li>
+        <li>Python, Statcast, Excel</li>
+      </ul>
+    </div>
+    <div class="launch" aria-label="Drawing of a swing at contact, with the ball leaving inside the 8 to 32 degree sweet-spot launch window">
+      <svg id="launch" role="img"></svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.projects h2,.about h2{font-size:clamp(34px,4.4vw,48px)}
+.sub{color:var(--soft);margin:8px 0 0;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.shot{background:#fff;border-bottom:1px solid var(--line);padding:14px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.shot img{width:100%;height:100%;object-fit:contain}
+.body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card h3{font-size:clamp(26px,2.6vw,32px)}
+.find{font-size:18px;margin:0}
+.find b{color:var(--red)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:12px;margin:4px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.nums dt{font-size:13px;color:var(--soft);order:2}
+.nums div{display:flex;flex-direction:column}
+.nums dd{margin:0;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(24px,3vw,30px);line-height:1.1;white-space:nowrap}
+.how{font-size:15px;color:var(--soft);margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid var(--field);color:var(--ink)}
+.link.solid{background:var(--field);color:var(--chalk)}
+.link:hover,.link:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="band projects" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">Each project starts from a real front-office question, uses every pitch from MLB's Statcast system, and checks its numbers against Baseball Savant.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="shot"><img src="images/coors-movement.png" alt="Chart: how much each pitch type's movement changes at Coors Field compared with other parks, 2026" width="1760" height="896"></div>
+        <div class="body">
+          <h3>Grading the Rockies' rotation rebuild</h3>
+          <p class="find">Every pitch loses movement at Coors Field, but only the sinker gets hit clearly harder: visiting pitchers allowed a <b>.402 xwOBA</b> on sinkers there, vs. .344 elsewhere.</p>
+          <dl class="nums">
+            <div><dt>2026 pitches analyzed</dt><dd>716,792</dd></div>
+            <div><dt>New starters graded</dt><dd>4</dd></div>
+            <div><dt>Best Coors fit</dt><dd>Martin B+</dd></div>
+          </dl>
+          <p class="how">Same-pitcher comparisons at Coors vs. other parks, then a Coors-fit grade and a 2027 pitch-usage plan for each new starter.</p>
+          <div class="links">
+            <a class="link solid" href="reports/rockies-rotation-report.pdf">Read the report (PDF)</a>
+            <a class="link" href="https://github.com/sklaess/rockies-rotation-report">Code on GitHub</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="shot"><img src="images/bat-speed-xwoba.png" alt="Scatter chart: bat speed vs. xwOBA for 830 MLB hitter-seasons, 2024 to 2026" width="1124" height="902"></div>
+        <div class="body">
+          <h3>Short to the ball? Three seasons of MLB bat tracking</h3>
+          <p class="find">Bat speed is worth it, but it isn't free: <b>the strikeout cost comes with the speed itself</b>, and a shorter swing doesn't avoid it.</p>
+          <dl class="nums">
+            <div><dt>Hitter-seasons</dt><dd>830</dd></div>
+            <div><dt>Bat speed vs. xwOBA</dt><dd>r = .45</dd></div>
+            <div><dt>2026 xwOBA explained</dt><dd>53%</dd></div>
+          </dl>
+          <p class="how">A model of production from swing traits, tested on a season it never saw, plus who beats or misses it and why: launch angle.</p>
+          <div class="links">
+            <a class="link solid" href="reports/short-to-the-ball.pdf">Read the report (PDF)</a>
+            <a class="link" href="https://github.com/sklaess/bat-tracking-project">Code on GitHub</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 56px;margin-top:20px}
+.cols p{margin:0 0 14px;max-width:38em}
+.next h3{font-size:24px;margin-bottom:10px}
+.next ul{margin:0;padding-left:20px}
+.next li{margin-bottom:8px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="cols">
+      <div>
+        <p>I'm Sean Klaess, a business student concentrating in finance at Pacific University, where I also play on the baseball team. I'm working toward a career in a Major League Baseball front office.</p>
+        <p>As a hitter, I track my own bat speed and exit velocity and break down swing film. These projects take the same questions I ask in the cage to the MLB level, using Statcast data, Python and AI-assisted coding.</p>
+      </div>
+      <div class="next">
+        <h3>Working on next</h3>
+        <ul>
+          <li>A pitcher "Stuff" model built from velocity, movement and release</li>
+          <li>Run expectancy across minor-league levels</li>
+          <li>A football or basketball project</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{background:var(--field2);color:var(--chalk)}
+.foot h2{font-size:clamp(34px,4.4vw,48px)}
+.contact{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:18px;font-size:18px}
+.contact a{text-underline-offset:4px}
+.small{margin-top:28px;font-size:14px;color:#b9cbbf}
+</style>
+<footer class="band foot" id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <div class="contact">
+      <span>Email: <a href="mailto:seanersk@icloud.com">seanersk@icloud.com</a></span>
+      <span>LinkedIn: <a href="https://www.linkedin.com/in/sean-klaess-49323a360/">linkedin.com/in/sean-klaess-49323a360</a></span>
+    </div>
+    <p class="small">Data: MLB Statcast via Baseball Savant and pybaseball.</p>
+  </div>
+</footer>
+
+<script>
+{
+const s=document.getElementById('launch');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const narrow=W<520;
+  const cx=narrow?W*0.2:W*0.28, cy=H*0.78;
+  const R=Math.min(W-cx-16,(cy-20)/Math.sin(32*Math.PI/180));
+  const pt=(deg,r)=>[cx+r*Math.cos(deg*Math.PI/180),cy-r*Math.sin(deg*Math.PI/180)];
+  const [x8,y8]=pt(8,R),[x32,y32]=pt(32,R);
+  const arcs=[0.45,0.7,0.95].map(f=>{const r=R*f,[a,b]=pt(8,r),[c,d]=pt(32,r);return `<path d="M${a},${b} A${r},${r} 0 0 0 ${c},${d}" fill="none" stroke="#f4f6f1" stroke-opacity=".25" stroke-dasharray="3 6"/>`}).join('');
+  const [lx,ly]=pt(20,R*0.62);
+  const [bx,by]=pt(19,R*0.36);
+  const batL=narrow?W*0.18:W*0.2;
+  s.innerHTML=
+  `<rect x="0" y="${cy}" width="${W}" height="${H-cy}" fill="#0f3a25"/>`+
+  `<line x1="0" y1="${cy}" x2="${W}" y2="${cy}" stroke="#f4f6f1" stroke-opacity=".5" stroke-width="2"/>`+
+  `<path d="M${cx},${cy} L${x8},${y8} A${R},${R} 0 0 0 ${x32},${y32} Z" fill="#f4f6f1" fill-opacity=".13" stroke="#f4f6f1" stroke-opacity=".55"/>`+
+  arcs+
+  `<path d="M${cx-batL},${cy+H*0.05} Q${cx-batL*0.45},${cy-H*0.05} ${cx+8},${cy-6}" fill="none" stroke="#f4f6f1" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>`+
+  `<g transform="translate(${cx-14},${cy-2}) rotate(-12)"><rect x="${-batL*0.62}" y="-6" width="${batL*0.62}" height="12" rx="6" fill="#c8955a"/><rect x="${-batL*0.62-20}" y="-3.5" width="24" height="7" rx="3.5" fill="#9c6a37"/></g>`+
+  `<path d="M${cx+6},${cy-8} Q${(cx+bx)/2},${(cy+by)/2-6} ${bx},${by}" fill="none" stroke="#d7263d" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>`+
+  `<circle cx="${bx}" cy="${by}" r="13" fill="#fff"/><path d="M${bx-6},${by-10} q-5,10 0,20 M${bx+6},${by-10} q5,10 0,20" fill="none" stroke="#d7263d" stroke-width="1.6"/>`+
+  `<text x="${x8+8}" y="${y8+5}">8°</text><text x="${x32+6}" y="${y32+4}">32°</text>`+
+  `<text x="${lx}" y="${ly}" text-anchor="middle" font-weight="700" style="font-size:${narrow?15:17}px">Sweet-spot window</text>`+
+  (narrow?'':`<text x="${lx}" y="${ly+22}" text-anchor="middle">Hitters who beat their swing profile land more balls here</text>`);
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+</script>
+</body>
+</html>
